@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: infra/secrets/.*\.env(\.sops)?$
+    age: age1san3aa0c30lt046dssg4rlgjfdvw70fxdl7u7ulx8n2gu34a7gksmplqmm
