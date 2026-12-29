@@ -15,7 +15,7 @@ while IFS= read -r file; do
 done <<< "$staged"
 if [[ $blocked -ne 0 ]]; then exit 1; fi
 # Scan staged content, excluding encrypted sops files and this script.
-pattern='(sk_live_|sk_test_|AGE-SECRET-KEY-|BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY|postgres(ql)?://[^[:space:]]+:[^[:space:]@]+@|xox[baprs]-|ghp_[A-Za-z0-9]{20,}|github_pat_)'
+pattern='(sk_''live_|sk_''test_|AGE-SECRET''-KEY-|BEGIN (RSA |OPENSSH |EC )?PRIVATE'' KEY|postgres(ql)?://[^[:space:]]+:[^[:space:]@]+@|xox[baprs]-|gh''p_[A-Za-z0-9]{20,}|github_''pat_)'
 while IFS= read -r file; do
   [[ -z "$file" ]] && continue
   case "$file" in infra/secrets/*.env.sops|scripts/check-secrets.sh|.env.example) continue;; esac
